@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You Pagluuu💛</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffe6f0, #fff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  width: 340px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ff4d6d;
+  animation: pop 1.5s infinite alternate;
+}
+
+@keyframes pop {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+p {
+  color: #555;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+#yes { background: #4caf50; color: white; }
+#no { background: #ff4d6d; color: white; position: absolute; }
+
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: float 6s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 SONG (ADD HERE) -->
+<audio autoplay loop controls>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Sorry 💛 Bhudhhuuuudiiiiiiiii</h1>
+
+  <p>
+    I know I was rude...<br>
+    Hey… mujhe pata hai maine tumse achhe se baat nahi ki aur uske liye I’m really sorry 😔
+Tum mere liye important ho aur main tumhe hurt nahi dekhna chahta.
+
+Bas itna hi kehna hai ki main better banunga 😊
+Ab ek chhoti si smile de do na… warna mera din complete nahi hoga 💛🙂<br><br>
+    You matter more than anything 💕
+  </p>
+
+  <button id="yes" onclick="yes()">I Forgive 😊</button>
+  <button id="no" onmouseover="move()">No 😤</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+function yes(){
+  document.getElementById("msg").innerHTML =
+  "Yayyy 💖 You made me the happiest!";
+}
+
+function move(){
+  let btn = document.getElementById("no");
+  btn.style.left = Math.random()*200 + "px";
+  btn.style.top = Math.random()*300 + "px";
+  btn.style.position = "absolute";
+}
+
+// hearts
+for(let i=0;i<20;i++){
+  let h = document.createElement("div");
+  h.innerHTML = "💗";
+  h.className = "heart";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.animationDuration = (3+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
